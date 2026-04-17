@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سينمانا - ثبّت التطبيق</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap');
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Cairo’, sans-serif;
+background: #0a0a0f;
+color: #fff;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+position: relative;
+}
+
+/* Cinematic background */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background:
+radial-gradient(ellipse 80% 50% at 50% -20%, rgba(180,0,0,0.35) 0%, transparent 60%),
+radial-gradient(ellipse 60% 40% at 80% 80%, rgba(100,0,0,0.2) 0%, transparent 50%);
+pointer-events: none;
+}
+
+/* Film grain overlay */
+body::after {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+opacity: 0.4;
+pointer-events: none;
+z-index: 0;
+}
+
+.container {
+position: relative;
+z-index: 1;
+text-align: center;
+padding: 40px 24px;
+max-width: 420px;
+width: 100%;
+}
+
+/* Logo */
+.logo-wrap {
+margin-bottom: 32px;
+animation: fadeDown 0.8s ease both;
+}
+
+.logo-ring {
+width: 110px;
+height: 110px;
+border-radius: 50%;
+border: 2px solid rgba(200,0,0,0.6);
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 16px;
+box-shadow:
+0 0 0 6px rgba(180,0,0,0.12),
+0 0 40px rgba(180,0,0,0.3),
+0 0 80px rgba(180,0,0,0.1);
+animation: pulse 3s ease-in-out infinite;
+}
+
+.logo-ring img {
+width: 94px;
+height: 94px;
+border-radius: 50%;
+object-fit: cover;
+}
+
+@keyframes pulse {
+0%, 100% { box-shadow: 0 0 0 6px rgba(180,0,0,0.12), 0 0 40px rgba(180,0,0,0.3), 0 0 80px rgba(180,0,0,0.1); }
+50% { box-shadow: 0 0 0 10px rgba(180,0,0,0.18), 0 0 60px rgba(180,0,0,0.5), 0 0 100px rgba(180,0,0,0.2); }
+}
+
+h1 {
+font-size: 2.2rem;
+font-weight: 900;
+letter-spacing: -0.5px;
+background: linear-gradient(135deg, #fff 30%, #cc0000 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 6px;
+}
+
+.tagline {
+font-size: 0.95rem;
+color: rgba(255,255,255,0.45);
+font-weight: 300;
+letter-spacing: 1px;
+margin-bottom: 40px;
+}
+
+/* Features */
+.features {
+display: flex;
+gap: 12px;
+justify-content: center;
+margin-bottom: 40px;
+flex-wrap: wrap;
+animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.feat {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(255,255,255,0.08);
+border-radius: 12px;
+padding: 12px 16px;
+font-size: 0.8rem;
+color: rgba(255,255,255,0.65);
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 6px;
+min-width: 90px;
+backdrop-filter: blur(10px);
+transition: all 0.3s ease;
+}
+
+.feat:hover {
+border-color: rgba(200,0,0,0.4);
+color: #fff;
+background: rgba(180,0,0,0.1);
+}
+
+.feat .icon { font-size: 1.5rem; }
+
+/* Install button */
+.btn-wrap {
+animation: fadeUp 0.8s 0.5s ease both;
+}
+
+.btn-install {
+display: inline-flex;
+align-items: center;
+gap: 12px;
+background: linear-gradient(135deg, #cc0000, #8b0000);
+color: #fff;
+text-decoration: none;
+padding: 18px 40px;
+border-radius: 60px;
+font-family: ‘Cairo’, sans-serif;
+font-size: 1.15rem;
+font-weight: 700;
+letter-spacing: 0.5px;
+border: none;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+box-shadow:
+0 8px 32px rgba(180,0,0,0.45),
+0 2px 8px rgba(0,0,0,0.4),
+inset 0 1px 0 rgba(255,255,255,0.15);
+transition: all 0.3s ease;
+-webkit-tap-highlight-color: transparent;
+}
+
+.btn-install::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+border-radius: inherit;
+}
+
+.btn-install:active {
+transform: scale(0.97);
+box-shadow: 0 4px 16px rgba(180,0,0,0.4);
+}
+
+.btn-install svg {
+width: 22px;
+height: 22px;
+flex-shrink: 0;
+}
+
+/* Steps */
+.steps {
+margin-top: 36px;
+text-align: right;
+animation: fadeUp 0.8s 0.7s ease both;
+}
+
+.steps-title {
+font-size: 0.78rem;
+color: rgba(255,255,255,0.3);
+text-transform: uppercase;
+letter-spacing: 2px;
+margin-bottom: 16px;
+text-align: center;
+}
+
+.step {
+display: flex;
+align-items: flex-start;
+gap: 14px;
+margin-bottom: 14px;
+padding: 14px 16px;
+background: rgba(255,255,255,0.03);
+border-radius: 12px;
+border: 1px solid rgba(255,255,255,0.05);
+transition: border-color 0.3s;
+}
+
+.step:hover { border-color: rgba(200,0,0,0.2); }
+
+.step-num {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+background: rgba(180,0,0,0.25);
+border: 1px solid rgba(180,0,0,0.5);
+color: #ff4444;
+font-size: 0.8rem;
+font-weight: 700;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+.step-text {
+font-size: 0.88rem;
+color: rgba(255,255,255,0.6);
+line-height: 1.6;
+}
+
+.step-text strong { color: rgba(255,255,255,0.9); }
+
+/* DNS badges */
+.dns-badges {
+display: flex;
+gap: 8px;
+justify-content: center;
+margin-top: 28px;
+flex-wrap: wrap;
+animation: fadeUp 0.8s 0.9s ease both;
+}
+
+.badge {
+padding: 5px 14px;
+border-radius: 20px;
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.5px;
+}
+
+.badge-cf { background: rgba(249,130,30,0.15); color: #f9821e; border: 1px solid rgba(249,130,30,0.3); }
+.badge-gg { background: rgba(66,133,244,0.15); color: #4285f4; border: 1px solid rgba(66,133,244,0.3); }
+.badge-ag { background: rgba(100,180,100,0.15); color: #64b464; border: 1px solid rgba(100,180,100,0.3); }
+
+@keyframes fadeDown {
+from { opacity: 0; transform: translateY(-20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* iOS only notice */
+.notice {
+margin-top: 24px;
+font-size: 0.72rem;
+color: rgba(255,255,255,0.2);
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <div class="logo-wrap">
+    <div class="logo-ring">
+      <img src="icon.jpeg" alt="سينمانا" onerror="this.style.display='none';this.parentElement.innerHTML='🎬'">
+    </div>
+    <h1>سينمانا</h1>
+    <p class="tagline">أفلام · مسلسلات · بث مباشر</p>
+  </div>
+
+  <div class="features">
+    <div class="feat">
+      <span class="icon">🎬</span>
+      <span>أيقونة<br>الهوم سكرين</span>
+    </div>
+    <div class="feat">
+      <span class="icon">🛡️</span>
+      <span>DNS<br>آمن وسريع</span>
+    </div>
+    <div class="feat">
+      <span class="icon">⚡</span>
+      <span>بث<br>بدون تقطع</span>
+    </div>
+  </div>
+
+  <div class="btn-wrap">
+    <a href="cinemana.mobileconfig" class="btn-install">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      ثبّت سينمانا
+    </a>
+  </div>
+
+  <div class="steps">
+    <p class="steps-title">خطوات التثبيت</p>
+    <div class="step">
+      <div class="step-num">١</div>
+      <div class="step-text">اضغط <strong>"ثبّت سينمانا"</strong> وانتظر تحميل الملف</div>
+    </div>
+    <div class="step">
+      <div class="step-num">٢</div>
+      <div class="step-text">افتح <strong>الإعدادات</strong> ← <strong>ملف تم التنزيل</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num">٣</div>
+      <div class="step-text">اضغط <strong>تثبيت</strong> من أعلى اليمين واتبع التعليمات</div>
+    </div>
+    <div class="step">
+      <div class="step-num">٤</div>
+      <div class="step-text">ارجع للهوم سكرين ← أيقونة <strong>سينمانا</strong> جاهزة! 🎉</div>
+    </div>
+  </div>
+
+  <div class="dns-badges">
+    <span class="badge badge-cf">Cloudflare 1.1.1.1</span>
+    <span class="badge badge-gg">Google 8.8.8.8</span>
+    <span class="badge badge-ag">AdGuard DNS</span>
+  </div>
+
+  <div class="notice">
+    <span>🍎</span>
+    <span>مخصص لأجهزة iPhone فقط · iOS 15+</span>
+  </div>
+</div>
+
+</body>
+</html>
